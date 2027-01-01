@@ -1,0 +1,41 @@
+NEBULAE - BUILD 1 firmware v1.36
+BUILD 1 ONLY. Not for the MK2 / COMA build.
+
+Built directly from v1.32. Same controls as v1.32, including DUB LVL on SHIFT + POT2
+and the original LFO 2 shape. None of the v1.33 control changes are in this version.
+
+FIXED
+  - Grains obey START and SIZE. They used to scan the whole recording whatever you set.
+  - First take plays from the top straight away. It used to wait about a second and start
+    partway through.
+  - Loop seam: both engines read on into the 250 ms captured after you stop, as the module
+    does, instead of splicing to the top of the loop.
+  - SRC = MIX records your playing once. It was up to 2x too loud with BLEND at centre.
+  - BLEND glides instead of stepping. SIZE and START snap at the last half-percent.
+
+CLOSER TO THE MODULE
+  - Overdub at any other speed is recorded as heard. Half speed on a 4 s loop records 8 s
+    and the loop becomes 8 s. It never gets shorter.
+  - SPEED and PITCH return to normal when an overdub ends. Turn the knob back through
+    centre to pick it up again.
+  - SPEED, START and SIZE are locked while recording.
+  - With SPEED near its dead stop a pass is very long. Tap FS2 to end it.
+
+ADDED
+  - MUTE, off at power-up. Hold page 3 (SHIFT up + FS1) and flip SW4: bypass outputs
+    silence, LED1 blinks slowly. For parallel mixer sends.
+
+FLASH IT
+  1. Unplug the 9 V supply and open the back.
+  2. In Chrome go to  https://electro-smith.github.io/Programmer
+  3. Plug a USB DATA cable into the Daisy Seed itself.
+  4. Hold BOOT, press and release RESET, then release BOOT.
+  5. Click Connect and pick "DFU in FS Mode".
+  6. Select nebulae_v1.36-BUILD1.bin from your computer and program it.
+  7. Press RESET. Unplug USB, close up, reconnect 9 V.
+
+BUILD IT
+  Put this folder beside libDaisy and run  make   -> build/nebulae.bin
+
+TESTED on a computer only. Not yet run on a pedal.
+  g++ -O2 -std=c++17 -I. -o t tests/test_loop_overdub.cpp nebulae_engine.cpp nebulae_dsp.cpp && ./t
